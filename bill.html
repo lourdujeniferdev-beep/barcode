@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bill</title>
+    <style>
+        @page {
+            size: 80mm 297mm;
+            margin: 5mm;
+        }
+
+        body {
+            width: 70mm;
+            font-family: Helvetica, Arial, sans-serif;
+            font-size: 11px;
+            color: #000;
+            margin: 0;
+            padding: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10px;
+        }
+
+        th {
+            padding: 3px 2px;
+            border-bottom: 1px dashed #000;
+            font-size: 10px;
+        }
+
+        td {
+            padding: 2px 2px;
+            font-size: 10px;
+            vertical-align: top;
+        }
+
+        .center { text-align: center; }
+        .right { text-align: right; }
+        .left { text-align: left; }
+        .line {
+            border-top: 1px dashed #000;
+            margin: 6px 0;
+        }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+        }
+
+        .summary-table td {
+            padding: 2px 0;
+        }
+
+        h3, h4 {
+            margin: 4px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="center">
+    <b>{{ bill.organization_name|default:"" }}</b><br>
+    {{ bill.organization_gst|default:"" }}<br>
+    {{ bill.organization_address|default:"" }}<br>
+    Ph: {{ bill.organization_phone|default:"" }}
+</div>
+<hr>
+
+
+<div>
+    Customer: {{ bill.customer_name|default:"Walk-in Customer" }}<br>
+    Mobile: {{ bill.customer_phone|default:"" }}<br>
+    Bill No: {{ bill.id }}<br>
+    Date: {{ bill.date }}<br>
+    Time: {{ bill.time }}<br>
+    Cashier: {{ bill.cashier|default:"" }}
+</div>
+<hr>
+
+
+<table>
+    <tr>
+        <th align="left">Product</th>
+        <th align="center">Qty</th>
+        <th align="right">Rate</th>
+        <th align="right">GST</th>
+        <th align="right">GST Amt</th>
+        <th align="right">Amt</th>
+    </tr>
+
+    {% for item in bill.items %}
+    <tr>
+        <td align="left">{{ item.product_name|default:"-" }}</td>
+        <td align="center">{{ item.quantity|default:"0" }}</td>
+        <td align="right">{{ item.price|default:"0.00" }}</td>
+        <td align="right">{{ item.gst|default:"0" }}%</td>
+        <td align="right">{{ item.gst_amount|default:"0.00" }}</td>
+        <td align="right">{{ item.total_price|default:"0.00" }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<hr>
+
+<div>
+    Qty: {{ bill.total_qty|default:"0" }}
+    &nbsp;&nbsp;
+    Items: {{ bill.total_items|default:"0" }}
+</div>
+<hr>
+<h4 class="center">
+    Payment Mode: {{ bill.payment_mode|default:"Cash" }}
+</h4>
+<h3 class="center">
+    Total Amount: Rs.{{ bill.total_price|default:"0.00" }}
+</h3>
+
+<hr>
+
+<div class="center">
+    Thank You !!! Visit Again !!!
+</div>
+<hr>
+
+</body>
+</html>

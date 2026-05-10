@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="hero-card">
+            <div>
+                <p class="eyebrow">Pack Sence</p>
+                <h1>Products Form Table</h1>
+                <p class="hero-copy">`product_image_url` add pannina udane QR code auto-generate aagum. Data direct aa <code>/api/products</code> endpoint-ku save aagum.</p>
+            </div>
+            <div class="endpoint-card">
+                <span class="endpoint-label">API Endpoint</span>
+                <code id="endpoint-url">http://127.0.0.1:8000/api/products</code>
+            </div>
+        </section>
+
+        <section class="content-grid">
+            <section class="panel form-panel">
+                <div class="panel-heading">
+                    <h2 id="form-title">Add Product</h2>
+                    <p id="form-subtitle">Form fill pannunga, table auto refresh aagum.</p>
+                </div>
+
+                <form id="product-form" class="product-form">
+                    <input type="hidden" name="product_id">
+                    <label>
+                        <span>Name</span>
+                        <input type="text" name="name" placeholder="Mixed Nuts 250g" required>
+                    </label>
+                    <label>
+                        <span>Category</span>
+                        <input type="number" name="category" min="1" max="13" placeholder="9" required>
+                    </label>
+                    <label>
+                        <span>Expiry Date</span>
+                        <input type="date" name="expiryDate" required>
+                    </label>
+                    <label>
+                        <span>Stock Quantity</span>
+                        <input type="number" name="stockQuantity" min="0" placeholder="6" required>
+                    </label>
+                    <label>
+                        <span>Price</span>
+                        <input type="number" name="price" min="0" step="0.01" placeholder="7.99" required>
+                    </label>
+                    <label class="full-width">
+                        <span>Image URL</span>
+                        <input type="url" name="product_image_url" placeholder="https://example.com/image.jpg" required>
+                    </label>
+                    <label class="full-width">
+                        <span>Description</span>
+                        <textarea name="description" rows="4" placeholder="Premium mixed nuts"></textarea>
+                    </label>
+                    <div class="form-actions full-width">
+                        <div class="button-row">
+                            <button type="submit" id="submit-button">Save Product</button>
+                            <button type="button" id="cancel-button" class="secondary-button" hidden>Cancel Edit</button>
+                        </div>
+                        <p id="form-status" class="form-status" aria-live="polite"></p>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel table-panel">
+                <div class="panel-heading">
+                    <h2>Products</h2>
+                    <p>Endpoint response table format-la render aagudhu.</p>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Expiry</th>
+                                <th>Stock</th>
+                                <th>Price</th>
+                                <th>Image</th>
+                                <th>QR</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-body">
+                            <tr>
+                                <td colspan="8" class="empty-state">Loading products...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="panel table-panel">
+                <div class="panel-heading">
+                    <h2>Users</h2>
+                    <p>Fetches from <code>/api/users</code> and renders here.</p>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Role</th>
+                                <th>Organization</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-body">
+                            <tr>
+                                <td colspan="5" class="empty-state">Loading users...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
